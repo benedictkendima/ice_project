@@ -533,14 +533,6 @@ async function openForm(key, row = null) {
     const name = inp.dataset.upload; const file = inp.files[0];
     if (!file) return;
     const status = m.querySelector(`[data-status="${name}"]`);
-    const isVideo = file.type.startsWith('video/');
-    const limitMB = isVideo ? 50 : 5;
-    if (file.size > limitMB * 1024 * 1024) {
-      inp.value = '';
-      status.textContent = '';
-      toast(`This ${isVideo ? 'video' : 'photo'} is ${(file.size / 1048576).toFixed(1)} MB. The limit is ${limitMB} MB, so it cannot be uploaded. Please choose a smaller file.`, true);
-      return;
-    }
     status.textContent = 'Uploading... please wait';
     try {
       const fd = new FormData(); fd.append('file', file);
@@ -590,33 +582,3 @@ function exportCsv() {
 
 // ---------- Start ----------
 if (token) showApp().catch(() => showLogin()); else showLogin();
-
-/* Show/hide password button on every password field (login, change password, new user) */
-(function () {
-  const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0112 19C5 19 1 12 1 12a19 19 0 015.1-5.9M9.9 5.1A10.7 10.7 0 0112 5c7 0 11 7 11 7a19 19 0 01-2.2 3.2M1 1l22 22"/></svg>';
-  function enhance(root) {
-    root.querySelectorAll('input[type="password"]:not([data-eye])').forEach((inp) => {
-      inp.dataset.eye = '1';
-      const wrap = document.createElement('span');
-      wrap.className = 'pw-wrap';
-      inp.parentNode.insertBefore(wrap, inp);
-      wrap.appendChild(inp);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pw-eye';
-      btn.setAttribute('aria-label', 'Show password');
-      btn.innerHTML = EYE;
-      btn.addEventListener('click', () => {
-        const show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password';
-        btn.innerHTML = show ? EYE_OFF : EYE;
-        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-        inp.focus();
-      });
-      wrap.appendChild(btn);
-    });
-  }
-  enhance(document);
-  new MutationObserver(() => enhance(document)).observe(document.body, { childList: true, subtree: true });
-})();

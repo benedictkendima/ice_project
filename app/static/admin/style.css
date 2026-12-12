@@ -125,9 +125,3 @@ dialog h2 { margin: 0 0 1rem; font-size: 1.15rem; }
   main { padding: 1rem 1rem 3rem; }
   .form-grid { grid-template-columns: 1fr; }
 }
-
-/* show/hide password */
-.pw-wrap{position:relative;display:block}
-.pw-wrap input{width:100%;padding-right:2.8rem}
-.pw-eye{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:6px;background:none;color:#6b7592;cursor:pointer;transition:color .2s,background .2s}
-.pw-eye:hover{color:#0e2147;background:rgba(14,33,71,.07)}
