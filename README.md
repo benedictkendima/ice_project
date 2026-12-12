@@ -1,41 +1,30 @@
 # ICE Website & Management System
 
 Website, online giving and management system for the International Center of Evangelism (Jos).
-Built with FastAPI + SQLAlchemy (SQLite or MySQL) and a plain HTML/CSS/JS frontend.
+FastAPI + SQLAlchemy (SQLite or MySQL) with a plain HTML/CSS/JS front end.
 
 ## Pages
 - `/site/`   public website: Home, About, Ministries, Events (with registration), Gallery, Give, Contact
-- `/admin/`  staff portal: Dashboard, Staff, Members, Donors, Donations, Online Gifts, Events, Registrations, Gallery, Messages, Reports
+- `/admin/`  staff portal: Dashboard, Online Gifts, Donations, Donors, Members, Staff, Events, Registrations, Gallery, Messages, Reports and Backup, Users
 - `/docs`    API documentation
 
 ## Run
 ```bash
-python3 -m venv env
-source env/bin/activate
+python3 -m venv env && source env/bin/activate
 pip install -r requirements.txt
-cp .env.example .env      # then edit it
+cp .env.example .env      # then edit it (SECRET_KEY is required)
 uvicorn app.main:app --reload
 ```
-Open http://127.0.0.1:8000. Tables are created automatically on startup.
+Tables are created on startup, and columns added to a model later are added automatically.
+First admin: open `/admin/`; the page offers to create the first account (works once).
 
-First admin: go to `/admin/` and click "First time? Create the admin account" (works only once).
-
-## Database
-Default is SQLite. For MySQL set in `.env`:
-`DATABASE_URL=mysql+pymysql://user:password@localhost:3306/ice?charset=utf8mb4`
-New tables are added automatically; existing tables are not altered.
-
-## Online giving (Paystack)
-1. Create a Paystack account and copy the secret key into `PAYSTACK_SECRET_KEY` (use `sk_test_...` while testing).
-2. Set `SITE_URL` to the public address of the site (the payment return link uses it).
-3. In the Paystack dashboard set the webhook URL to `SITE_URL/give/webhook`.
-4. Successful gifts are saved under Online Gifts and also recorded as a Donation (the donor is matched by email or created).
-Leave `PAYSTACK_SECRET_KEY` empty to switch online giving off; the Give page then shows a friendly message.
-
-## Reports & backup
-Admin > Reports shows donations by month, top donors, staff by department and members by type (printable),
-and "Download backup" saves every table as one JSON file. Do this regularly and keep copies off the server.
+## Online giving (bank transfer)
+1. Visitor fills the Give form and gets the account details plus a reference.
+2. Visitor transfers, optionally uploads a receipt photo, and taps "I have sent the money" (gift is `submitted`).
+3. A staff member checks the bank, opens Admin > Online Gifts and presses Confirm. Only then is a Donor and a Donation recorded.
+Set `BANK_NAME`, `BANK_ACCOUNT_NUMBER`, `BANK_ACCOUNT_NAME` in `.env`. Receipt and media uploads need the Cloudinary keys.
 
 ## Before going live
-- Use a strong `SECRET_KEY`, serve over HTTPS (domain + SSL) and keep `.env` out of git.
-- Gallery uploads are stored in `app/static/uploads/`; back that folder up too.
+- Strong `SECRET_KEY`, HTTPS, `.env` out of git, a hosted database (Render's disk is wiped on deploy).
+- Start uvicorn with `--proxy-headers` behind a proxy so rate limiting sees real visitor addresses.
+- Download a backup from Admin > Reports regularly.

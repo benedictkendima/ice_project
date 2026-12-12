@@ -22,6 +22,9 @@ class GiftResponse(BaseModel):
     currency: str
     purpose: Optional[str] = None
     status: str
+    note: Optional[str] = None
+    receipt: Optional[str] = None
+    submitted_at: Optional[datetime] = None
+    reviewed_at: Optional[datetime] = None
     paid_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
-    receipt: Optional[str] = None

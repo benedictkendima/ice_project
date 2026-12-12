@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Date, DateTime, Enum
+from sqlalchemy import Column, Integer, String, Text, Date, DateTime, Enum
 from sqlalchemy.sql import func
 from .base import Base
 from ..enums import Gender, Department, StaffStatus
@@ -16,6 +16,7 @@ class Staff(Base):
     address = Column(String(255), nullable=True)
     department = Column(Enum(Department), nullable=False)
     position = Column(String(100), nullable=True)
+    job_description = Column(Text, nullable=True)
     date_joined = Column(Date, nullable=True)
     status = Column(Enum(StaffStatus), nullable=False, default=StaffStatus.active)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

@@ -4,12 +4,27 @@ services:
     env: python
     runtime: python313
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /health
     envVars:
-      SECRET_KEY: change-this-to-a-long-random-string
-      ACCESS_TOKEN_EXPIRE_MINUTES: "60"
-      SITE_URL: https://ice-management.onrender.com
-      PAYSTACK_SECRET_KEY: 
-      PAYSTACK_PUBLIC_KEY: 
-    discardFiles:
-      - ice.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: SITE_URL
+        value: https://ice-management.onrender.com
+      # Render's disk is wiped on every deploy, so use a hosted MySQL/Postgres and paste its URL here.
+      - key: DATABASE_URL
+        sync: false
+      - key: BANK_NAME
+        value: Access Bank
+      - key: BANK_ACCOUNT_NUMBER
+        value: "0021722684"
+      - key: BANK_ACCOUNT_NAME
+        value: International Center of Evangelism
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

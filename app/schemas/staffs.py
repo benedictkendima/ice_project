@@ -13,6 +13,7 @@ class StaffBase(BaseModel):
     address: Optional[str] = None
     department: Department
     position: Optional[str] = None
+    job_description: Optional[str] = None
     date_joined: Optional[date] = None
     status: StaffStatus = StaffStatus.active
 
@@ -30,6 +31,7 @@ class StaffUpdate(BaseModel):
     address: Optional[str] = None
     department: Optional[Department] = None
     position: Optional[str] = None
+    job_description: Optional[str] = None
     date_joined: Optional[date] = None
     status: Optional[StaffStatus] = None
 

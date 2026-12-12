@@ -1,6 +1,7 @@
+from datetime import date
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import or_
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -16,11 +17,17 @@ router = APIRouter(prefix='/registrations', tags=['Registrations'])
 @router.post('/', status_code=status.HTTP_201_CREATED, dependencies=[Depends(form_rate_limit)])
 def register(data: RegistrationCreate, db: Session = Depends(get_db)):
     """Public: event registration form."""
-    if data.website:  # honeypot
+    if data.website:  # honeypot: bots fill the hidden field, so pretend success and drop it
         return {'message': 'Thank you'}
-    event = db.query(Event).filter(Event.id == data.event_id, Event.is_published == True).first()  # noqa: E712
+    event = db.query(Event).filter(Event.id == data.event_id, Event.event_date >= date.today()).first()
     if not event:
-        raise HTTPException(status_code=404, detail='Event not found')
+        raise HTTPException(status_code=404, detail='This event is no longer open for registration.')
+    already = db.query(Registration).filter(
+        Registration.event_id == data.event_id,
+        func.lower(Registration.email) == data.email.lower(),
+    ).first()
+    if already:
+        raise HTTPException(status_code=400, detail='This email is already registered for this event.')
     db.add(Registration(**data.model_dump(exclude={'website'})))
     db.commit()
     return {'message': 'Thank you'}

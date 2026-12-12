@@ -4,6 +4,7 @@ from .base import Base
 
 
 class OnlineGift(Base):
+    """A gift started on the website. Flow: pending -> submitted -> success / rejected."""
     __tablename__ = 'online_gifts'
 
     id = Column(Integer, primary_key=True, nullable=False, index=True)
@@ -14,6 +15,9 @@ class OnlineGift(Base):
     currency = Column(String(10), nullable=False, default='NGN')
     purpose = Column(String(255), nullable=True)
     status = Column(String(20), nullable=False, default='pending')
-    paid_at = Column(DateTime(timezone=True), nullable=True)
+    note = Column(String(255), nullable=True)          # message from the donor
+    receipt = Column(String(255), nullable=True)       # link to the uploaded transfer receipt
+    submitted_at = Column(DateTime(timezone=True), nullable=True)  # donor said "I have paid"
+    reviewed_at = Column(DateTime(timezone=True), nullable=True)   # admin confirmed or rejected
+    paid_at = Column(DateTime(timezone=True), nullable=True)       # admin confirmed
     created_at = Column(DateTime(timezone=True), server_default=func.now())
-    receipt = Column(String(255), nullable=True)  # path to receipt image

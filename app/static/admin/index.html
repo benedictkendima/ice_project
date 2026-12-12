@@ -4,43 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ICE Management System</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/site/assets/logo.jpeg">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div id="login-view" class="login" hidden>
+    <span class="orb a"></span><span class="orb b"></span>
     <form id="login-form" class="login-card">
+      <img src="/site/assets/logo.jpeg" alt="ICE logo" class="login-logo">
       <h1>ICE Management</h1>
       <p class="muted">International Center of Evangelism, Jos</p>
       <label>Username<input name="username" required autocomplete="username"></label>
       <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
       <button class="btn primary" type="submit" id="login-btn">Sign in</button>
-      <a href="#" id="toggle-mode" class="muted small">First time? Create the admin account</a>
-      <p id="login-error" class="error"></p>
+      <p id="login-error" class="error" role="alert"></p>
+      <p id="setup-hint" class="muted small" hidden>No account exists yet. The first account you create becomes the administrator.</p>
+      <a href="/site/" class="muted small center">&larr; Back to the website</a>
     </form>
   </div>
 
   <div id="app-view" class="layout" hidden>
-    <aside class="sidebar">
-      <div class="brand">ICE<span>Management</span></div>
-      <nav id="nav">
-        <button data-view="dashboard">Dashboard</button>
-        <button data-view="staffs">Staff</button>
-        <button data-view="donors">Donors</button>
-        <button data-view="donations">Donations</button>
-        <button data-view="events">Events</button>
-        <button data-view="gallery">Gallery</button>
-        <button data-view="messages">Messages</button>
-      </nav>
-      <button id="logout" class="logout">Sign out</button>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img src="/site/assets/logo.jpeg" alt=""><div>ICE<span>Management</span></div></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <div class="who" id="who"></div>
+        <button id="account" class="logout">Change password</button>
+        <button id="logout" class="logout">Sign out</button>
+      </div>
     </aside>
     <main>
-      <header class="topbar"><h1 id="page-title"></h1></header>
+      <header class="topbar"><button id="menu-btn" class="menu-btn" aria-label="Menu">&#9776;</button><h1 id="page-title"></h1></header>
       <section id="content"></section>
     </main>
   </div>
 
   <dialog id="modal"></dialog>
   <div id="toast" hidden></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

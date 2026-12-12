@@ -6,7 +6,7 @@ python-multipart
 python-jose
 bcrypt
 email-validator
-psycopg[binary]
+pymysql
 cryptography
 httpx
 cloudinary

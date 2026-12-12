@@ -5,24 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | International Center of Evangelism</title>
   <meta name="description" content="Contact the International Center of Evangelism, Jos.">
+  <meta name="theme-color" content="#0b2a5b">
   <link rel="icon" href="assets/logo.jpeg">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body data-page="contact">
 <div id="site-header"></div>
-<section class="page-hero"><div class="wrap"><h1>Contact Us</h1><p>Want to train with us, invite us to your church, or support the work? Send us a message.</p></div></section>
-<section class="sec"><div class="wrap two">
-<div class="reveal"><p class="eyebrow red">Get In Touch</p><h2>Send us a message</h2>
-<p>We will respond as soon as we can.</p>
-<address><b>GILGAL, Dong Kasa, Miango Road, Jos</b><br>Plateau State, Nigeria</address>
-<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dong+Kasa+Miango+Road+Jos">Open in Maps</a></div>
-<form id="contact-form" class="form reveal">
-<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label>
-<label>Subject<input name="subject"></label><label>Message<textarea name="message" rows="5" required></textarea></label>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit">Send message</button><p id="form-note" class="note" role="status"></p></form></div></section>
+<section class="page-hero"><div class="wrap"><h1 class="fade-up">Contact Us</h1><p class="fade-up" style="--d:150ms">Want to train with us, invite us to your church, or support the work? Send us a message.</p></div></section>
 
+<section class="sec"><div class="wrap two">
+  <div class="reveal" data-anim="left"><p class="eyebrow red">Get In Touch</p><h2 class="title-line">Send us a message</h2>
+    <p>We will respond as soon as we can.</p>
+    <div class="info-list">
+      <div><i>&#9906;</i><span><b>Visit</b>GILGAL, Dong Kasa, Miango Road, Jos<br>Plateau State, Nigeria</span></div>
+      <div><i>&#9993;</i><span><b>Write to us</b>Use the form and our team will reply by email.</span></div>
+    </div>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dong+Kasa+Miango+Road+Jos">Open in Maps</a></div>
+  <form id="contact-form" class="form reveal" data-anim="right">
+    <label>Full name<input name="name" required maxlength="100" placeholder="Your full name"></label>
+    <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+    <label>Subject<input name="subject" maxlength="150" placeholder="What is this about?"></label>
+    <label>Message<textarea name="message" rows="5" required minlength="5" maxlength="5000" placeholder="Write your message here"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Send message</button><p id="form-note" class="note" role="status"></p>
+  </form>
+</div></section>
 <div id="site-footer"></div>
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

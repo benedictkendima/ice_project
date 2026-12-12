@@ -4,58 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Give Online | International Center of Evangelism</title>
-  <meta name="description" content="Give online to support the work of the International Center of Evangelism.">
+  <meta name="description" content="Give to support the work of the International Center of Evangelism by bank transfer.">
+  <meta name="theme-color" content="#0b2a5b">
   <link rel="icon" href="assets/logo.jpeg">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body data-page="give">
 <div id="site-header"></div>
+<section class="page-hero"><div class="wrap"><h1 class="fade-up">Give Online</h1><p class="fade-up" style="--d:150ms">Your gift helps equip churches to complete the Great Commission.</p></div></section>
 
-<section class="page-hero">
-  <div class="wrap">
-    <h1>Give Online</h1>
-    <p>Your gift helps equip churches to complete the Great Commission. Payments are processed securely by Paystack.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap two">
-    <div class="reveal">
-      <p class="eyebrow red">Partner With Us</p>
-      <h2>Support the work of evangelism</h2>
-      <p>Every gift, large or small, helps train leaders and church workers, provide evangelism resources and plant churches in Nigeria and neighbouring nations.</p>
-      <p class="muted">You will be taken to a secure Paystack page to pay by card, bank transfer or USSD. ICE never sees or stores your card details.</p>
+<section class="sec"><div class="wrap two">
+  <div class="reveal" data-anim="left"><p class="eyebrow red">Partner With Us</p><h2 class="title-line">Support the work of evangelism</h2>
+    <p>Every gift, large or small, helps train leaders and church workers, provide evangelism resources and plant churches in Nigeria and neighbouring nations.</p>
+    <div class="info-list">
+      <div><i>1</i><span><b>Tell us about your gift</b>Enter the amount and your details.</span></div>
+      <div><i>2</i><span><b>Transfer to our account</b>Use any bank app or USSD. We give you a reference to use as the narration.</span></div>
+      <div><i>3</i><span><b>Let us know</b>Add a photo of your receipt if you like. Our team confirms your gift once it reflects in our account.</span></div>
     </div>
+  </div>
 
-    <div>
-      <div id="give-banner" class="alert" hidden></div>
+  <div class="form reveal" id="give-card" data-anim="right">
+    <ol class="steps" id="steps"><li class="on">Your gift</li><li>Transfer</li><li>Confirm</li></ol>
 
-      <form id="give-form" class="form reveal">
-        <div>
-          <label>Choose an amount (NGN)</label>
+    <div class="panel on" data-panel="1">
+      <form id="give-form" style="display:grid;gap:1.1rem">
+        <div><label>Choose an amount (NGN)</label>
           <div class="chips" style="margin-top:.5rem">
             <button type="button" class="chip" data-amt="5000">&#8358;5,000</button>
             <button type="button" class="chip" data-amt="10000">&#8358;10,000</button>
             <button type="button" class="chip" data-amt="20000">&#8358;20,000</button>
             <button type="button" class="chip" data-amt="50000">&#8358;50,000</button>
-          </div>
-        </div>
-
+          </div></div>
         <label>Amount (NGN)
-          <input id="amount" name="amount" type="number" min="100" step="1" inputmode="numeric" required
-                 placeholder="Enter amount in &#8358;, e.g. 5000">
-          <small class="hint">Minimum &#8358;100. Pick an amount above or type your own.</small>
-        </label>
-
-        <label>Full name
-          <input name="name" required maxlength="100" autocomplete="name" placeholder="Your full name">
-        </label>
-
-        <label>Email
-          <input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-          <small class="hint">Paystack needs your email to process the payment.</small>
-        </label>
-
+          <input id="amount" name="amount" type="number" min="100" step="1" inputmode="numeric" required placeholder="Enter amount in &#8358;, e.g. 5000">
+          <small class="hint">Minimum &#8358;100. Pick an amount above or type your own.</small></label>
+        <label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your full name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          <small class="hint">We use it to confirm your gift.</small></label>
         <label>What are you giving towards?
           <select name="purpose">
             <option value="">Select a purpose (optional)</option>
@@ -63,17 +48,39 @@
             <option value="International School of Evangelism">International School of Evangelism</option>
             <option value="Great Commission Challenge Camps">Great Commission Challenge Camps</option>
             <option value="Evangelism Resources">Evangelism Resources</option>
-          </select>
-        </label>
-
-        <button class="btn" type="submit">Give securely</button>
+          </select></label>
+        <button class="btn" type="submit">Continue</button>
         <p id="give-note" class="note" role="status"></p>
       </form>
     </div>
-  </div>
-</section>
 
+    <div class="panel" data-panel="2">
+      <div class="bank">
+        <small style="margin-top:0">Amount to send</small><strong id="t-amount" style="font-size:1.9rem"></strong>
+        <small>Bank</small><strong id="t-bank"></strong>
+        <small>Account number</small><div class="acct"><span id="t-acct-num"></span><button type="button" class="copy" data-copy="#t-acct-num">Copy</button></div>
+        <small>Account name</small><strong id="t-name"></strong>
+      </div>
+      <div class="ref-box"><div><span class="hint">Use this reference as your transfer narration</span><b id="t-ref"></b></div><button type="button" class="copy" data-copy="#t-ref">Copy</button></div>
+      <label>Receipt photo (optional)
+        <input type="file" id="receipt" accept="image/jpeg,image/png,image/webp">
+        <img id="receipt-prev" class="receipt-prev" alt="Receipt preview" hidden></label>
+      <label>Message (optional)<input id="receipt-note" maxlength="200" placeholder="e.g. the name on the sending account"></label>
+      <button class="btn" id="paid-btn" type="button">I have sent the money</button>
+      <p class="note" id="paid-note" role="status"></p>
+      <button type="button" class="btn light small" id="start-over" style="justify-self:start">Start over</button>
+    </div>
+
+    <div class="panel success" data-panel="3">
+      <svg class="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><path d="M30 52l14 14 27-30"/></svg>
+      <h3 style="margin:0">Thank you, God bless you!</h3>
+      <p class="muted" style="margin:0">We have your gift details. Our team will confirm it once the transfer reflects in our account, usually within one working day.</p>
+      <div class="ref-box" style="width:100%"><div><span class="hint">Your reference</span><b id="done-ref"></b></div></div>
+      <button class="btn" id="give-again" type="button">Give again</button>
+    </div>
+  </div>
+</div></section>
 <div id="site-footer"></div>
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>
